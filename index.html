@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KulkasPintar AI - Kreasi Resep Kreatif dari Isi Kulkasmu</title>
+  <meta name="description" content="KulkasPintar AI membantu Anda membuat resep makanan lezat dari bahan-bahan yang tersisa di dalam kulkas untuk mengurangi food waste menggunakan teknologi AI pintar.">
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide/dist/umd/lucide.min.js"></script>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Background Elements for Premium Look -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- Header Section -->
+    <header class="main-header">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <i data-lucide="refrigerator"></i>
+        </div>
+        <div class="logo-text">
+          <h1>KulkasPintar<span>AI</span></h1>
+          <p>Kreasikan hidangan lezat & kurangi sampah makanan</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-shopping-list" class="btn-secondary" title="Daftar Belanja">
+          <i data-lucide="shopping-cart"></i>
+          <span class="badge" id="shopping-badge">0</span>
+        </button>
+        <button id="btn-settings" class="btn-secondary" title="Pengaturan AI">
+          <i data-lucide="bot"></i>
+          <span>Pengaturan AI</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="main-grid">
+      
+      <!-- LEFT SECTION: Fridge Simulator & Ingredients Panel -->
+      <section class="grid-section left-section">
+        <!-- Virtual Fridge Visualization -->
+        <div class="card glass-card fridge-card">
+          <div class="card-header">
+            <h2 class="section-title"><i data-lucide="layout"></i> Kulkas Visual Anda</h2>
+            <p class="section-desc">Bahan yang aktif akan terlihat di rak kulkas berikut</p>
+          </div>
+          
+          <div class="fridge-simulator">
+            <div class="fridge-body">
+              <!-- Freezer Shelf -->
+              <div class="fridge-shelf freezer" id="shelf-freezer">
+                <div class="shelf-label"><i data-lucide="snowflake"></i> Freezer (Beku)</div>
+                <div class="shelf-items-container" id="items-freezer">
+                  <!-- Active freezer items go here -->
+                </div>
+              </div>
+              
+              <!-- Chiller / Main Shelf 1 -->
+              <div class="fridge-shelf main-shelf" id="shelf-main-1">
+                <div class="shelf-label"><i data-lucide="thermometer-snowflake"></i> Rak Utama 1 (Susu & Olahan)</div>
+                <div class="shelf-items-container" id="items-main-1">
+                  <!-- Active items go here -->
+                </div>
+              </div>
+              
+              <!-- Chiller / Main Shelf 2 -->
+              <div class="fridge-shelf main-shelf" id="shelf-main-2">
+                <div class="shelf-label"><i data-lucide="thermometer"></i> Rak Utama 2 (Protein & Karbo)</div>
+                <div class="shelf-items-container" id="items-main-2">
+                  <!-- Active items go here -->
+                </div>
+              </div>
+              
+              <!-- Crisper / Vegetable Drawer -->
+              <div class="fridge-shelf crisper" id="shelf-crisper">
+                <div class="shelf-label"><i data-lucide="sprout"></i> Crisper (Sayur & Buah)</div>
+                <div class="shelf-items-container" id="items-crisper">
+                  <!-- Active vegetable items go here -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ingredients Input & List -->
+        <div class="card glass-card ingredients-card">
+          <div class="tabs-container">
+            <button class="tab-btn active" data-tab="tab-inventory">
+              <i data-lucide="list-checks"></i> Bahan Aktif (<span id="active-count">0</span>)
+            </button>
+            <button class="tab-btn" data-tab="tab-add-ingredients">
+              <i data-lucide="plus-circle"></i> + Tambah Bahan
+            </button>
+          </div>
+
+          <div class="tab-content active" id="tab-inventory">
+            <div class="inventory-actions">
+              <span class="helper-text">Kelola bahan Anda & atur tanggal kadaluarsa</span>
+              <button id="btn-clear-all" class="btn-link text-danger">Hapus Semua</button>
+            </div>
+            <div class="ingredients-list" id="active-ingredients-list">
+              <!-- Rendered list of added ingredients with expiry controls -->
+              <div class="empty-state">
+                <i data-lucide="shopping-bag" class="empty-icon"></i>
+                <p>Kulkas Anda kosong!</p>
+                <button class="btn-primary btn-sm" onclick="switchTab('tab-add-ingredients')">Pilih Bahan Makanan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content" id="tab-add-ingredients">
+            <!-- Custom Ingredient Input -->
+            <div class="custom-ingredient-box">
+              <input type="text" id="input-custom-ingredient" placeholder="Masukkan nama bahan lain... (misal: Tempe Goreng)">
+              <button id="btn-add-custom" class="btn-primary">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+
+            <!-- Categories Accordion / Container -->
+            <div class="categories-container">
+              <div class="ingredient-category" data-cat="protein">
+                <h3 class="category-title"><span class="cat-icon">🍗</span> Protein & Daging</h3>
+                <div class="ingredients-grid" id="grid-protein"></div>
+              </div>
+              <div class="ingredient-category" data-cat="vegetable">
+                <h3 class="category-title"><span class="cat-icon">🥕</span> Sayur & Bumbu</h3>
+                <div class="ingredients-grid" id="grid-vegetable"></div>
+              </div>
+              <div class="ingredient-category" data-cat="dairy">
+                <h3 class="category-title"><span class="cat-icon">🧀</span> Susu, Keju & Olahan</h3>
+                <div class="ingredients-grid" id="grid-dairy"></div>
+              </div>
+              <div class="ingredient-category" data-cat="carbs">
+                <h3 class="category-title"><span class="cat-icon">🍚</span> Karbohidrat</h3>
+                <div class="ingredients-grid" id="grid-carbs"></div>
+              </div>
+              <div class="ingredient-category" data-cat="sauce">
+                <h3 class="category-title"><span class="cat-icon">🍯</span> Saus & Pelengkap</h3>
+                <div class="ingredients-grid" id="grid-sauce"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT SECTION: AI Chef Recommendation & Chatbot -->
+      <section class="grid-section right-section">
+        <div class="card glass-card ai-hub-card">
+          <div class="tabs-container">
+            <button class="tab-btn active" data-tab="tab-recipes">
+              <i data-lucide="cooking-pot"></i> Rekomendasi Resep
+            </button>
+            <button class="tab-btn" data-tab="tab-chef-chat">
+              <i data-lucide="message-square"></i> Tanya Chef Kuki (AI)
+            </button>
+          </div>
+
+          <!-- Recipe Recommendations List -->
+          <div class="tab-content active" id="tab-recipes">
+            <div class="recipe-filters">
+              <span class="recipe-count-text">Ditemukan <strong id="recipes-found-count">0</strong> resep kecocokan</span>
+              <button id="btn-generate-ai-recipe" class="btn-accent pulse-btn">
+                <i data-lucide="sparkles"></i> AI Generator Kreatif
+              </button>
+            </div>
+            
+            <div class="recipes-list-container" id="recipes-container">
+              <!-- Recipe cards will be injected here -->
+            </div>
+          </div>
+
+          <!-- Chef Chatbot Container -->
+          <div class="tab-content" id="tab-chef-chat">
+            <div class="chat-helper-banner">
+              <div class="chef-avatar">👩‍🍳</div>
+              <div class="chef-info">
+                <h4>Chef Kuki <span class="badge-ai">AI</span></h4>
+                <p class="status-online"><span class="dot"></span> Siap membantu resep & tips dapur</p>
+              </div>
+            </div>
+            
+            <div class="chat-messages-container" id="chat-messages">
+              <div class="message chef-message">
+                <div class="msg-bubble">
+                  Halo! Saya <strong>Chef Kuki</strong>. Letakkan bahan-bahan yang ada di kulkas Anda di panel kiri, lalu Anda bisa menanyakan:
+                  <div class="chat-suggestions">
+                    <button class="suggestion-chip">💡 Tips kurangi food waste kulkas</button>
+                    <button class="suggestion-chip">🍳 Rekomendasi resep sarapan kilat</button>
+                    <button class="suggestion-chip">🌶️ Bagaimana buat versi pedas?</button>
+                    <button class="suggestion-chip">🧉 Pengganti kecap asin / saus tiram</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="chat-input-container">
+              <input type="text" id="chat-input" placeholder="Tanya Chef Kuki tentang bahan di kulkasmu...">
+              <button id="btn-send-chat" class="btn-primary">
+                <i data-lucide="send"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SHOPPING LIST SIDE PANEL (DRAWER) -->
+    <div class="drawer-overlay" id="shopping-drawer-overlay"></div>
+    <div class="drawer glass-card" id="shopping-drawer">
+      <div class="drawer-header">
+        <h3><i data-lucide="shopping-cart"></i> Daftar Belanja Anda</h3>
+        <button id="btn-close-drawer" class="btn-close">&times;</button>
+      </div>
+      <div class="drawer-body">
+        <div class="shopping-actions">
+          <button id="btn-copy-shopping" class="btn-link"><i data-lucide="copy"></i> Salin Teks</button>
+          <button id="btn-clear-shopping" class="btn-link text-danger"><i data-lucide="trash-2"></i> Bersihkan</button>
+        </div>
+        <ul class="shopping-list-items" id="shopping-list-ul">
+          <!-- Shopping items -->
+        </ul>
+        <div id="shopping-empty" class="empty-state py-4">
+          <i data-lucide="check-circle" class="empty-icon text-success"></i>
+          <p>Daftar belanja kosong! Semua bahan resep sudah ada di kulkas.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div class="modal-overlay" id="settings-modal-overlay"></div>
+    <div class="modal glass-card" id="settings-modal">
+      <div class="modal-header">
+        <h3><i data-lucide="sliders"></i> Pengaturan AI KulkasPintar</h3>
+        <button id="btn-close-modal" class="btn-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Mode AI:</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="ai-mode" value="mock" checked>
+              <div class="radio-custom">
+                <strong>Mode Cepat (Lokal)</strong>
+                <p>Menggunakan database resep bawaan yang cepat, hemat kuota, dan responsif.</p>
+              </div>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="ai-mode" value="gemini">
+              <div class="radio-custom">
+                <strong>Google Gemini AI (Real AI)</strong>
+                <p>Menggunakan API Gemini asli untuk membuat resep kustom kreatif berdasarkan bahan unik Anda.</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group" id="api-key-container" style="display: none;">
+          <label for="gemini-api-key" class="form-label">Gemini API Key Anda:</label>
+          <div class="api-key-input-wrapper">
+            <input type="password" id="gemini-api-key" placeholder="Masukkan AIzaSy... API Key Anda">
+            <button id="btn-toggle-key-visibility" class="btn-icon-only" type="button">
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+          <p class="form-help">Dapatkan API Key gratis di <a href="https://aistudio.google.com/" target="_blank">Google AI Studio</a>. Kunci disimpan dengan aman di local storage browser Anda.</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Preferensi Memasak:</label>
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="pref-spicy" name="pref" value="spicy">
+              <span>Suka Pedas 🌶️</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="pref-vegetarian" name="pref" value="vegetarian">
+              <span>Vegetarian / Plant-Based 🥦</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="pref-lowcarb" name="pref" value="lowcarb">
+              <span>Rendah Karbohidrat 🥗</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-save-settings" class="btn-primary w-full">Simpan Pengaturan</button>
+      </div>
+    </div>
+
+    <!-- RECIPE DETAIL MODAL -->
+    <div class="modal-overlay" id="recipe-modal-overlay"></div>
+    <div class="modal glass-card recipe-detail-modal" id="recipe-modal">
+      <div class="modal-header">
+        <h3 id="recipe-detail-name">Nama Resep</h3>
+        <button id="btn-close-recipe-modal" class="btn-close">&times;</button>
+      </div>
+      <div class="modal-body scrollable-body">
+        <div class="recipe-meta-badges">
+          <span class="meta-badge"><i data-lucide="clock"></i> <span id="recipe-detail-time">15</span> Mins</span>
+          <span class="meta-badge"><i data-lucide="bar-chart-2"></i> <span id="recipe-detail-difficulty">Mudah</span></span>
+          <span class="meta-badge accent" id="recipe-detail-match"><i data-lucide="sparkles"></i> 90% Match</span>
+        </div>
+        
+        <p id="recipe-detail-desc" class="recipe-detail-desc-text">Deskripsi resep...</p>
+
+        <!-- Nutrition Info Card -->
+        <div class="nutrition-card">
+          <h4>Estimasi Nutrisi:</h4>
+          <div class="nutrition-grid">
+            <div class="nut-item">
+              <span class="nut-val" id="nut-cal">350</span>
+              <span class="nut-unit">Kalori (kcal)</span>
+            </div>
+            <div class="nut-item">
+              <span class="nut-val" id="nut-prot">12g</span>
+              <span class="nut-unit">Protein</span>
+            </div>
+            <div class="nut-item">
+              <span class="nut-val" id="nut-carb">45g</span>
+              <span class="nut-unit">Karbohidrat</span>
+            </div>
+            <div class="nut-item">
+              <span class="nut-val" id="nut-fat">10g</span>
+              <span class="nut-unit">Lemak</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="recipe-grid-ingredients-steps">
+          <div>
+            <h4>Bahan-Bahan:</h4>
+            
+            <div class="ingredients-subtitle">Bahan dari Kulkas Anda:</div>
+            <ul class="recipe-ingredients-list" id="recipe-detail-ingredients-have">
+              <!-- Have ingredients -->
+            </ul>
+
+            <div class="ingredients-subtitle mt-3">Bahan Tambahan / Opsional:</div>
+            <ul class="recipe-ingredients-list" id="recipe-detail-ingredients-missing">
+              <!-- Missing ingredients -->
+            </ul>
+
+            <button id="btn-add-all-missing" class="btn-secondary btn-sm mt-3 w-full">
+              <i data-lucide="shopping-cart"></i> Tambah Semua Bahan Tambahan ke Belanja
+            </button>
+          </div>
+
+          <div>
+            <h4>Langkah Pembuatan:</h4>
+            <ol class="recipe-steps-list" id="recipe-detail-steps">
+              <!-- Steps -->
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="recipes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
